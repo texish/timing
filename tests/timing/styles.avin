@@ -1,0 +1,25 @@
+module timing
+
+// The styles of the package: each changes the words that are set in it, and the drawing around them stays, or makes room.
+import texish.testing.{Sample, assertNear, tone}
+
+private val waves = Sample(
+  raw"\use{timing}",
+  raw"\timing{\periods{T1 T2 T3}\signal{CS}{CS}{hlh}\bus{D}{D}{x=x}{AB}\arrow[long]{CS@0 CS@2}}",
+  [],
+)
+
+@test("the page shows behind the label of a timing arrow, as high as its type")
+arrowGap()
+  gap(styling: string) -> (real, real)
+    val behind = waves.with(styling).shapes.filter(_.fill == Some(tone("white"))).last.points
+    (
+      behind.map(_.0).max - behind.map(_.0).min,
+      behind.map(_.1).max - behind.map(_.1).min,
+    )
+  val (width, height) = gap("")
+  assertNear(width, 4.0 * 0.6 * 8.5 + 3.0, 0.000001)
+  assertNear(height, 8.5, 0.000001)
+  val (wider, higher) = gap(raw"\addto timingarrowstyle {\fontsize{10}}")
+  assertNear(wider, 4.0 * 0.6 * 10.0 + 3.0, 0.000001)
+  assertNear(higher, 10.0, 0.000001)
