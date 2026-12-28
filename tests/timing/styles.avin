@@ -1,7 +1,7 @@
 module timing
 
 // The styles of the package: each changes the words that are set in it, and the drawing around them stays, or makes room.
-import texish.testing.{Sample, assertNear, tone}
+import texish.testing.{assertNear, Sample, tone}
 
 private val waves = Sample(
   raw"\use{timing}",

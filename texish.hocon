@@ -3,5 +3,5 @@ package {
   version = "1.0.0"
   license = "ISC"
   texish = "0.0.4"
-  description = "Signals over time"
+  description = "Timing diagrams of signals over time"
 }
