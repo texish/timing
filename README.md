@@ -7,6 +7,12 @@ letters.
 \use{timing}
 ```
 
+It comes with texish. A project with a manifest names it, with the version that it is set with:
+
+```sh
+texish add timing
+```
+
 ## Example
 
 ```texish

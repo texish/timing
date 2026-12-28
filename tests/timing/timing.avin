@@ -1,15 +1,32 @@
-module tests.packages.diagrams
+module timing
 
 // The `timing` package. The column of labels is 20 wide here, so time begins at 32, and a period is 32. A row is 12
 // high, with 14 from one to the next and 2 above the first and under the last: with one row its high level is at 14, its
 // middle at 8 and its low level at 2. Where an arrow runs under the last row, there are 14 under it and not 2, and all is 12
 // higher. An edge slants over 3, half of it before its time. Half a line, 0.5, is right of the last wave.
-import tests.engine.{assertNear, FixedFont}
-import tests.typeset.runsIn
 import texish.engine.FontChoice
 import texish.font.Typefaces
 import texish.lang.TexishError
 import texish.layout.Font
+
+import texish.testing.{
+  alike,
+  assertAt,
+  assertNear,
+  attempt as attempted,
+  close,
+  diagram,
+  Diagram,
+  diagrams,
+  diagramsOf,
+  FixedFont,
+  near,
+  only,
+  Point as Spot,
+  refuses,
+  runsIn,
+  tone,
+}
 
 private val opening = raw"\use{timing}\set timinglabelwidth {20}"
 
