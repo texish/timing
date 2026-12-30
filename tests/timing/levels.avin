@@ -5,6 +5,7 @@ import texish.testing.{assertLevel, diagram, unlikeHeights as garamond}
 
 @test("the values of a bus stand on one line, and so do the periods")
 valuesOfABus()
-  val made = diagram(s"\\usepackage{timing}$garamond\\timing{\\periods{up go}\\bus{d}{D}{==}{ace gap}}")
+  val made =
+    diagram(s"\\usepackage{timing}$garamond\\timing{\\periods{up go}\\bus{d}{D}{==}{ace gap}}")
   assertLevel(made, "ace", "gap")
   assertLevel(made, "up", "go")

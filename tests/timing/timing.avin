@@ -28,6 +28,9 @@ import texish.testing.{
   tone,
 }
 
+// The options in brackets, and no brackets where there are none.
+private bracketed(options: string) -> string = if options == "" then "" else s"[$options]"
+
 private val opening = raw"\usepackage{timing}\set timinglabelwidth {20}"
 
 // Fixed fonts that say in place of a typeface whether they are bold.
@@ -36,7 +39,6 @@ private class StyledFonts: Typefaces
     Ok(FixedFont(if choice.style contains "bold" then "bold" else "plain", choice.size, false))
 
   override hasTypeface(name: string) -> bool = name != ""
-  override hasMember(name: string, role: string) -> bool = false
 
   override register(
       typeface: string,
@@ -316,7 +318,10 @@ timingErrors()
   refusesTiming(raw"\signal{A}{A}{h}\bus{A}{A}{l}{}", raw"\bus: two signals are named 'A'")
   refusesTiming(raw"\clock{A B}{A}{2}", raw"\clock: a name is one word without @, not 'A B'")
   refuses(raw"\usepackage{timing}\timing[scale=0]{}", raw"\timing: scale is more than 0, not 0")
-  refuses(raw"\usepackage{timing}\timing[width=20]{\signal{A}{Address}{h}}", "has no room for the waves")
+  refuses(
+    raw"\usepackage{timing}\timing[width=20]{\signal{A}{Address}{h}}",
+    "has no room for the waves",
+  )
   refuses(
     raw"\usepackage{timing}\set timingunknown {dots}\timing{}",
     "timingunknown is hatch or shade, not 'dots'",
@@ -324,7 +329,9 @@ timingErrors()
 
 // The warnings of the package.
 private warnedTiming(body: string, options: string = "") -> Vector[string] =
-  attempted(s"$opening\\timing[$options]{$body}").sound.warnings.filter(_ startsWith "\\")
+  attempted(
+    s"$opening\\timing${bracketed(options)}{$body}"
+  ).sound.warnings.filter(_ startsWith "\\")
     .map(_.stripSuffix(" at line 1"))
 
 @test("what can be drawn and is probably wrong is warned of")
@@ -366,7 +373,8 @@ timingSizes()
   assertNear(wide.box.width, 232.5, 0.001)
   wide.shows([(32.0, 14.0), (130.5, 14.0)], [(133.5, 2.0), (232.0, 2.0)])
   widthOf(options: string) -> real
-    val done = attempted(s"$opening\\setbox b \\hbox{\\timing[$options]$body}\\set wide {\\wd b}")
+    val done =
+      attempted(s"$opening\\setbox b \\hbox{\\timing${bracketed(options)}$body}\\set wide {\\wd b}")
     done.sound.value("wide").toString.stripSuffix("pt").toReal
   assertNear(widthOf("scale=0.5"), 48.25, 0.001)
   assertNear(widthOf("scale=0.5, width=232.5"), 232.5, 0.001)
@@ -384,7 +392,8 @@ timingWords()
 
 @test("a dark page has light waves, and its breaks are of its color")
 timingOnDark()
-  val made = diagram(raw"\pagecolor{black}\color{white}\usepackage{timing}\timing{\signal{A}{A}{h|h}}")
+  val made =
+    diagram(raw"\pagecolor{black}\color{white}\usepackage{timing}\timing{\signal{A}{A}{h|h}}")
   assert(made.strokes contains tone("white"))
   assert(made.fills contains tone("black"))
 
