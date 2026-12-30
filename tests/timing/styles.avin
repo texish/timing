@@ -4,7 +4,7 @@ module timing
 import texish.testing.{assertNear, Sample, tone}
 
 private val waves = Sample(
-  raw"\use{timing}",
+  raw"\usepackage{timing}",
   raw"\timing{\periods{T1 T2 T3}\signal{CS}{CS}{hlh}\bus{D}{D}{x=x}{AB}\arrow[long]{CS@0 CS@2}}",
   [],
 )
@@ -20,6 +20,6 @@ arrowGap()
   val (width, height) = gap("")
   assertNear(width, 4.0 * 0.6 * 8.5 + 3.0, 0.000001)
   assertNear(height, 8.5, 0.000001)
-  val (wider, higher) = gap(raw"\addto timingarrowstyle {\fontsize{10}}")
+  val (wider, higher) = gap(raw"\addto\timingarrowstyle{\fontsize{10}}")
   assertNear(wider, 4.0 * 0.6 * 10.0 + 3.0, 0.000001)
   assertNear(higher, 10.0, 0.000001)

@@ -4,7 +4,7 @@ The package `timing` draws timing diagrams: signals one under another over one a
 letters.
 
 ```text
-\use{timing}
+\usepackage{timing}
 ```
 
 It comes with texish. A project with a manifest names it, with the version that it is set with:
@@ -16,11 +16,11 @@ texish add timing
 ## Example
 
 ```texish
-\use{timing}
+\usepackage{timing}
 
 \timingparameter{AS}{35}
 
-\timing {
+\timing{
   \periods{T1 T2 T3 T4}
   \guides{1 2 3}
   \clock{clock}{CLK}{4}
@@ -40,7 +40,7 @@ the strobe at 2, with the label tAS. The text under the diagram ends in 35 ns.
 ## \timing
 
 ```text
-\timing width:auto scale:1 {…}
+\timing[width=300, scale=1]{…}
 ```
 
 Draws a diagram. The commands below exist only in its braces, and whatever a `\picture` has may stand there too. Time is
@@ -48,8 +48,8 @@ counted in periods of the clock, from 0 at the left.
 
 | Option | What it is | Default |
 |---|---|---|
-| `width:` | how wide the whole is, a length or a number of points, `{hsize / 2}`; the periods are made to fit | as wide as the periods, each `timingperiod`, need |
-| `scale:` | the size of the whole, type and all | `1` |
+| `width` | how wide the whole is, a length or a number of points, `width=hsize / 2`; the periods are made to fit | as wide as the periods, each `timingperiod`, need |
+| `scale` | the size of the whole, type and all | `1` |
 
 ### \signal, \bus, \clock
 
@@ -85,7 +85,7 @@ Each letter takes one step, `timingstep` periods long. Spaces are for the reader
 An edge at the time *t* has the middle of its slope exactly at *t*, where `\guides` and `\arrow` put it.
 
 ```texish
-\timing {
+\timing{
   \signal{clk}{SCK}{l nnnn l}
   \signal{sel}{/CS}{hl...h}
   \bus{out}{MOSI}{x2345x}{D3 D2 D1 D0}
@@ -104,21 +104,21 @@ Draws dashed lines through all rows at these times.
 ### \periods
 
 ```text
-\periods from:0 width:1 {T1 T2}
+\periods[from=0, width=1]{T1 T2}
 ```
 
-Writes names over the diagram, each in the middle of its period. `from:` is the time at which the first begins, and `width:`
+Writes names over the diagram, each in the middle of its period. `from` is the time at which the first begins, and `width`
 how many periods each takes.
 
 ### \arrow
 
 ```text
-\arrow[label] row:name shift:0 {clock@1 strobe@1.25}
+\arrow[label, row=name, shift=0]{clock@1 strobe@1.25}
 ```
 
 Draws an arrow with two heads from a time in one signal to a time in another, and dotted lines from both down to it. An end
 is the name of a signal, `@`, and the time. More than two ends make a chain of arrows. The arrow runs under the lower of
-the two rows, or under that of `row:`; `shift:3pt` moves it up by so much. An arrow may name a signal that comes after it.
+the two rows, or under that of `row`; `shift=3pt` moves it up by so much. An arrow may name a signal that comes after it.
 
 ## The figures of a data sheet
 
@@ -135,7 +135,7 @@ between them. These work in the text and in the labels of arrows.
 
 ## Settings
 
-Set a number, a word or a color with `\set`, a length in `em` or a style with `\def`, after `\use{timing}`.
+Set a number, a word or a color with `\set`, a length in `em` or a style with `\newcommand`, after `\usepackage{timing}`.
 
 | Name | What it is | Default |
 |---|---|---|

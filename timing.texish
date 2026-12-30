@@ -1,7 +1,7 @@
 // timing — timing diagrams: signals one under another over one axis of time, each written as a string of letters. A whole one:
 //
-//     \use{timing}
-//     \timing {
+//     \usepackage{timing}
+//     \timing{
 //       \periods{T1 T2 T3 T4}
 //       \guides{1 2 3}
 //       \clock{clock}{CLK}{4}
@@ -16,9 +16,9 @@
 //     \bus{name}{label}{wave}{values}    a signal with values, in the order they come; one of several words is in braces
 //     \clock{name}{label}{periods}       a clock, rising first
 //     \guides{1 2.5}                     dashed lines through all rows at these times
-//     \periods from:0 width:1 {T1 T2}    names over the diagram, each in the middle of its period
-//     \arrow[label]{clock@1 strobe@2} from an edge to another, or on to more. It runs under the lower of the two rows,
-//                                        or under that of row:strobe, and shift:3pt higher
+//     \periods[from=0, width=1]{T1 T2}   names over the diagram, each in the middle of its period
+//     \arrow[label]{clock@1 strobe@2}    from an edge to another, or on to more. It runs under the lower of the two rows,
+//                                        or under that of row=strobe, and shift=3pt higher
 //
 // THE LETTERS OF A WAVE each take one step, timingstep periods long:
 //
@@ -31,54 +31,54 @@
 // Spaces in a wave are for the reader. An edge at time t is in the middle of its slope exactly at t, where \guides and \arrow
 // put it. A label that begins with a slash is active low, and drawn with a bar over it in place of the slash.
 //
-// Options of \timing: width:300 makes the periods so wide that the whole is as wide as that; scale:0.8 is the size of the
+// Options of \timing: width=300 makes the periods so wide that the whole is as wide as that; scale=0.8 is the size of the
 // whole, type and all.
 //
 // The figures of a data sheet are written once, \timingparameter{AS}{35}, and shown by \timingname{AS}, tAS; \timingvalue{AS},
 // 35 ns; and \timingboth{AS}, tAS = 35 ns, in the text and in labels.
 
-\use{drawing}
+\usepackage{drawing}
 
-// ---- Configuration (override with \set after \use, a style or a length by defining it again) ----
-\set timingstep {1}                                 // how many periods a letter of a wave takes: 0.5 for half ones
-\def timingcolor {\drawingcolor}                    // the ink of the waves
-\def timingrule {\drawingrule}                      // the thickness of their lines
-\def timingfill {\drawingfill}                      // the area of a value
-\set timingtints {lemonchiffon lightcyan mistyrose honeydew lavender linen aliceblue whitesmoke}   // those of 2 to 9
-\def timingperiod {3.2em}                           // the width of a period
-\def timingrowheight {1.2em}                        // from low to high
-\def timingrowgap {1.4em}                           // from row to row, where the arrows run
-\def timingslope {0.3em}                            // how far an edge leans
-\def timinglabelsep {1.2em}                         // from the labels to the waves
-\set timinglabelwidth {auto}                        // the width of all labels, to have several diagrams alike; auto is the widest
-\set timingunknown {hatch}                          // how x is drawn: hatch or shade
-\set timingunknownfill {auto}                       // the area of an x that is shaded; auto is a gray of the page
+// ---- Configuration (override with \set after \usepackage, a style or a length by defining it again) ----
+\set timingstep {1}                                          // how many periods a letter of a wave takes: 0.5 for half ones
+\newcommand{\timingcolor}{\drawingcolor}                     // the ink of the waves
+\newcommand{\timingrule}{\drawingrule}                       // the thickness of their lines
+\newcommand{\timingfill}{\drawingfill}                       // the area of a value
+\set timingtints {lemonchiffon lightcyan mistyrose honeydew lavender linen aliceblue whitesmoke}  // those of 2 to 9
+\newcommand{\timingperiod}{3.2em}                            // the width of a period
+\newcommand{\timingrowheight}{1.2em}                         // from low to high
+\newcommand{\timingrowgap}{1.4em}                            // from row to row, where the arrows run
+\newcommand{\timingslope}{0.3em}                             // how far an edge leans
+\newcommand{\timinglabelsep}{1.2em}                          // from the labels to the waves
+\set timinglabelwidth {auto}                                 // the width of all labels, to have several diagrams alike; auto is the widest
+\set timingunknown {hatch}                                   // how x is drawn: hatch or shade
+\set timingunknownfill {auto}                                // the area of an x that is shaded; auto is a gray of the page
 \set timinghatchcolor {gray}
-\def timinghatchgap {0.3em}                         // from line to line of the hatching
+\newcommand{\timinghatchgap}{0.3em}                          // from line to line of the hatching
 \set timingguidecolor {gray}
-\def timingarrowcolor {\timingcolor}
-\def timingarrowrule {0.5pt}                        // the thickness of arrows, guides and hatching
-\def timingheadsize {0.45em}                        // how long an arrowhead is
-\set timingunit {ns}                                // what \timingvalue writes after a figure
-\def timinglabelstyle {\inplace\drawinglabelstyle}  // the names of the signals
-\def timingvaluestyle {\inplace\drawinglabelstyle}  // the values of a bus
-\def timingarrowstyle {\inplace\drawinglabelstyle}  // the labels of arrows
-\def timingperiodstyle {\inplace\drawinglabelstyle} // the names of the periods
+\newcommand{\timingarrowcolor}{\timingcolor}
+\newcommand{\timingarrowrule}{0.5pt}                         // the thickness of arrows, guides and hatching
+\newcommand{\timingheadsize}{0.45em}                         // how long an arrowhead is
+\set timingunit {ns}                                         // what \timingvalue writes after a figure
+\newcommand{\timinglabelstyle}{\inplace\drawinglabelstyle}   // the names of the signals
+\newcommand{\timingvaluestyle}{\inplace\drawinglabelstyle}   // the values of a bus
+\newcommand{\timingarrowstyle}{\inplace\drawinglabelstyle}   // the labels of arrows
+\newcommand{\timingperiodstyle}{\inplace\drawinglabelstyle}  // the names of the periods
 
 // ---- Figures ---------------------------------------------------------------------
 \set timingFigures {\map{}}
-\def timingparameter name value {\global\mapset timingFigures {\name} {\value}}
-\def timingname name {\italic{t}\textsubscript{\name}}
-\def timingvalue name {\timingNeedFigure{timingvalue}{\name}\the{timingFigures[name]}\,\timingunit}
-\def timingboth name {\timingNeedFigure{timingboth}{\name}\timingname{\name} = \timingvalue{\name}}
-\def timingNeedFigure command name {
+\newcommand{\timingparameter}[name, value]{\global\mapset timingFigures {\name} {\value}}
+\newcommand{\timingname}[name]{\textit{t}\textsubscript{\name}}
+\newcommand{\timingvalue}[name]{\timingNeedFigure{timingvalue}{\name}\the{timingFigures[name]}\,\timingunit}
+\newcommand{\timingboth}[name]{\timingNeedFigure{timingboth}{\name}\timingname{\name} = \timingvalue{\name}}
+\newcommand{\timingNeedFigure}[command, name]{
   \if {name not in timingFigures}
     \error{\textbackslash\command: there is no figure '\name'; \textbackslash{}timingparameter\{\name\}\{…\} sets it\if {size(timingFigures) > 0}, and there are \join{\keys{\timingFigures}}{, }\fi}
   \fi}
 
 // ---- Messages --------------------------------------------------------------------
-\def timingFail command what {\error{\textbackslash\command: \what}}
-\def timingWarn command what {\if {timingPass = 1}\warning{\textbackslash\command: \what}\fi}
+\newcommand{\timingFail}[command, what]{\error{\textbackslash\command: \what}}
+\newcommand{\timingWarn}[command, what]{\if {timingPass = 1}\warning{\textbackslash\command: \what}\fi}
 
 // ================================================================================
 // \timing runs its body three times. The first run is in a box that is thrown away, and measures: it counts the rows, finds
@@ -87,20 +87,20 @@
 // signal that comes after it. All lengths are in points here, and the names of them have a capital.
 
 // Whether a \timing is being drawn, in which another may stand, as in a label.
-\set timingIsOpen {off}
+\set timingIsOpen = {false}
 
-\def timingPoints timingLength= {\the{(timingLength + 0pt) / 1pt}}
+\newcommand{\timingPoints}[timingLength: value]{\the{(timingLength + 0pt) / 1pt}}
 
-\def timing [width timingWanted="auto"] [scale timingScale=1] timingBody {{
-  \if {timingScale <= 0}\timingFail{timing}{scale: is more than 0, not \timingScale}\fi
+\newcommand{\timing}[width timingWanted: value = "auto", scale timingScale: value = 1, timingBody]{{
+  \if {timingScale <= 0}\timingFail{timing}{scale is more than 0, not \timingScale}\fi
   \if {timingunknown != "hatch" and timingunknown != "shade"}\timingFail{timing}{timingunknown is hatch or shade, not '\timingunknown'}\fi
   \let\signal\timingSignal
   \let\bus\timingBus
   \let\clock\timingClock
   \let\guides\timingGuides
   \let\periods\timingPeriods
-  \if {timingIsOpen != "on"}\let\timingEngineArrow\arrow\fi
-  \set timingIsOpen {on}
+  \if {not timingIsOpen}\let\timingEngineArrow\arrow\fi
+  \set timingIsOpen = {true}
   \let\arrow\timingArrow
   \set timingZoom = {timingScale}
   \set timingInk {\drawingInk{\timingcolor}}
@@ -133,13 +133,13 @@
   \if {timingWanted != "auto"}
     \set timingLine = {timingPoints(timingWanted)}
     \set timingPeriod = {(timingLine / timingScale - timingLeft - timingThick / 2) / max(timingLast, 0.001)}
-    \if {timingPeriod <= 0}\timingFail{timing}{width: \timingWanted{} has no room for the waves beside the labels, which take \the{round(timingLeft * timingScale)}pt}\fi
+    \if {timingPeriod <= 0}\timingFail{timing}{a width of \timingWanted{} has no room for the waves beside the labels, which take \the{round(timingLeft * timingScale)}pt}\fi
   \fi
   \set timingWhole = {timingLeft + timingLast * timingPeriod + timingThick / 2}
-  \set timingToldWide {off}
+  \set timingToldWide {false}
   \if {timingWhole * timingScale > timingLine + 0.5}
-    \set timingToldWide {on}
-    \timingWarn{timing}{it is \the{round(timingWhole * timingScale)}pt wide, and the line \the{round(timingLine)}pt; width: makes it fit}
+    \set timingToldWide {true}
+    \timingWarn{timing}{it is \the{round(timingWhole * timingScale)}pt wide, and the line \the{round(timingLine)}pt; the option width makes it fit}
   \fi
   // the names of the periods stand over the high level of the first row, their feet so far above it
   \set timingNameFoot = {timingPoints(0.6em)}
@@ -152,8 +152,8 @@
       \set timingOver = {max(timingOver, timingNameFoot + timingPoints(ht("timingScratch")))}}
   \fi
   \set timingTop = {timingFoot + timingHigh + max(size(timingRows) - 1, 0) * timingPitch}
-  \leavevmode\hbox reported:\timingToldWide {\timingScaled{
-    \picture width:{\timingWhole} height:{timingTop + timingOver} {
+  \leavevmode\hbox[reported={\timingToldWide}]{\timingScaled{
+    \picture[width={\timingWhole}, height=timingTop + timingOver]{
       \timingDrawGuides
       \timingDrawPeriods
       \global\set timingPass {2}
@@ -162,15 +162,15 @@
       \timingBody
     }}}}}
 
-\def timingScaled timingInner {\if {timingZoom = 1}\timingInner\else\scalebox{\timingZoom}{\timingInner}\fi}
+\newcommand{\timingScaled}[timingInner]{\if {timingZoom = 1}\timingInner\else\scalebox{\timingZoom}{\timingInner}\fi}
 
 // The high and the middle level of a row, the first of which is 1, and a time as a place across.
-\def timingHighOf timingRow= {\the{timingTop - (timingRow - 1) * timingPitch}}
-\def timingMiddleOf timingRow= {\the{timingTop - (timingRow - 1) * timingPitch - timingHigh / 2}}
-\def timingX timingTime= {\the{timingLeft + timingTime * timingPeriod}}
+\newcommand{\timingHighOf}[timingRow: value]{\the{timingTop - (timingRow - 1) * timingPitch}}
+\newcommand{\timingMiddleOf}[timingRow: value]{\the{timingTop - (timingRow - 1) * timingPitch - timingHigh / 2}}
+\newcommand{\timingX}[timingTime: value]{\the{timingLeft + timingTime * timingPeriod}}
 
 // Waves that end at different times are most often a letter too many or too few.
-\def timingCompare {
+\newcommand{\timingCompare}{
   \if {size(timingEnds) > 1}
     \set timingFirst = {timingEnds[timingRows[1]]}
     \set timingSaid {}
@@ -186,16 +186,16 @@
 // ================================================================================
 // Signals.
 
-\def timingSignal name label wave {\timingRow{signal}{\name}{\label}{\wave}{\seq{}}}
+\newcommand{\timingSignal}[name, label, wave]{\timingRow{signal}{\name}{\label}{\wave}{\seq{}}}
 
-\def timingBus name label wave values {\timingRow{bus}{\name}{\label}{\wave}{\seq{\values}}}
+\newcommand{\timingBus}[name, label, wave, values]{\timingRow{bus}{\name}{\label}{\wave}{\seq{\values}}}
 
 // A clock is drawn in whole periods, whatever a step is.
-\def timingClock name label periods {
+\newcommand{\timingClock}[name, label, periods]{
   \set timingstep {1}
   \timingRow{clock}{\name}{\label}{\repeat{p}{\periods}}{\seq{}}}
 
-\def timingRow timingCommand timingName timingLabel timingWave timingGiven {
+\newcommand{\timingRow}[timingCommand, timingName, timingLabel, timingWave, timingGiven]{
   \set timingCommandHere {\timingCommand}
   \set timingNameHere {\timingName}
   \set timingValues {\timingGiven}
@@ -217,21 +217,21 @@
     \set timingYh = {timingHighOf(timingRowHere)}
     \set timingYm = {timingMiddleOf(timingRowHere)}
     \set timingYl = {timingYh - timingHigh}
-    \levelwords align:left {0}{timingYm}{}{\timingLabelWords{\timingLabel}}
+    \levelwords[align=left]{0}{timingYm}{}{\timingLabelWords{\timingLabel}}
     \timingRead{\timingWave}
     \timingDrawWave
   \fi}
 
-\def timingCounted timingNumber= one many {\the{timingNumber} \if {timingNumber = 1}\one\else\many\fi}
+\newcommand{\timingCounted}[timingNumber: value, one, many]{\the{timingNumber} \if {timingNumber = 1}\one\else\many\fi}
 
-\def timingLabelWords timingLabel {{\inplace\timinglabelstyle\if {startswith(timingLabel, "/")}\overline{\slice{\timingLabel}{2}{\size{\timingLabel}}}\else\timingLabel\fi}}
+\newcommand{\timingLabelWords}[timingLabel]{{\inplace\timinglabelstyle\if {startswith(timingLabel, "/")}\overline{\slice{\timingLabel}{2}{\size{\timingLabel}}}\else\timingLabel\fi}}
 
 // ---- Reading a wave ------------------------------------------------------------------
 // \timingRead turns a wave into runs, stretches of one state. Run i is of the kind timingKinds[i], h, l, z, x, or d for a
 // value, from the time timingFroms[i] to timingTos[i]; timingWhich has the number of its value and timingSigns its letter.
 // Steps of one level after another are one run, so that hh has no edge, and values never are, so that == has a crossing.
 // timingBreaks has the times of the breaks, timingUsed how many values there is a place for, and timingEnd when the wave ends.
-\def timingRead timingWave {
+\newcommand{\timingRead}[timingWave]{
   \global\set timingRuns = {0}
   \global\set timingKinds {\map{}}
   \global\set timingFroms {\map{}}
@@ -245,7 +245,7 @@
   \for\timingC{\characters{\timingWave}}{\if {given(trim(timingC))}\timingLetter{\timingC}\fi}
   \global\set timingEnd = {timingSteps * timingstep}}
 
-\def timingLetter timingC {
+\newcommand{\timingLetter}[timingC]{
   \if {timingC not in \seq{h 1 l 0 p n z x = 2 3 4 5 6 7 8 9 . |}}
     \timingFail{\timingCommandHere}{unknown letter '\timingC' in the wave of '\timingNameHere'; there are h 1 l 0 p n z x = 2–9 . |}
   \fi
@@ -266,7 +266,7 @@
   \fi}
 
 // One step of a letter that is a state.
-\def timingOne timingC {
+\newcommand{\timingOne}[timingC]{
   \set timingHalf = {(timingFrom + timingTo) / 2}
   \if {timingC in \seq{h 1}}\timingLevel{h}{timingFrom}{timingTo}
   \else\if {timingC in \seq{l 0}}\timingLevel{l}{timingFrom}{timingTo}
@@ -280,12 +280,12 @@
     \global\mapset timingSigns {\timingRuns} {\timingC}
   \fi\fi\fi\fi\fi}
 
-\def timingLevel timingKind timingA= timingB= {
+\newcommand{\timingLevel}[timingKind, timingA: value, timingB: value]{
   \set timingSame = {false}
   \if {timingRuns > 0}\set timingSame = {timingKinds[timingRuns] = "\timingKind"}\fi
   \if {timingSame}\global\mapset timingTos {\timingRuns} {\timingB}\else\timingRun{\timingKind}{timingA}{timingB}\fi}
 
-\def timingRun timingKind timingA= timingB= {
+\newcommand{\timingRun}[timingKind, timingA: value, timingB: value]{
   \global\set timingRuns = {timingRuns + 1}
   \global\mapset timingKinds {\timingRuns} {\timingKind}
   \global\mapset timingFroms {\timingRuns} {\timingA}
@@ -293,17 +293,17 @@
 
 // ---- Drawing a wave ------------------------------------------------------------------
 // Half an edge is timingHalfEdge wide: the slope, but no more than there is room for in a step.
-\def timingDrawWave {
+\newcommand{\timingDrawWave}{
   \set timingHalfEdge = {min(timingLean, timingPeriod * timingstep / 2) / 2}
   \for\timingI{\range{1}{\timingRuns}}{\timingDrawRun{timingI}}
   \for\timingTime{\timingBreaks}{\timingDrawBreak{timingX(timingTime)}}}
 
-\def timingPen {\nofill\stroke{\timingInk}\linewidth{\timingThick}\linejoin{round}\linecap{round}\linetype{solid}}
+\newcommand{\timingPen}{\nofill\stroke{\timingInk}\linethickness{\timingThick}\linejoin{round}\linecap{round}\linetype{solid}}
 
-\def timingLevelOf timingKind= {\if {timingKind = "h"}\the{timingYh}\else\if {timingKind = "l"}\the{timingYl}\else\the{timingYm}\fi\fi}
+\newcommand{\timingLevelOf}[timingKind: value]{\if {timingKind = "h"}\the{timingYh}\else\if {timingKind = "l"}\the{timingYl}\else\the{timingYm}\fi\fi}
 
 // Before and after are the kinds of the runs beside it, empty where there is none.
-\def timingDrawRun timingRunNumber= {
+\newcommand{\timingDrawRun}[timingRunNumber: value]{
   \set timingHere = {timingRunNumber}
   \set timingKindHere = {timingKinds[timingHere]}
   \set timingA = {timingX(timingFroms[timingHere])}
@@ -320,7 +320,7 @@
   \if {timingKindHere in \seq{h l z}}\timingDrawLevel\else\timingDrawValue\fi}
 
 // The line of a level, the edge into it from the level before, and the slants to the point of a value beside it.
-\def timingDrawLevel {
+\newcommand{\timingDrawLevel}{
   \set timingY = {timingLevelOf(timingKindHere)}
   \if {timingPast in \seq{h l z}}
     \set timingYp = {timingLevelOf(timingPast)}
@@ -331,7 +331,7 @@
   \line{\timingInner \timingY \timingOuter \timingY}}
 
 // A value, or what is unknown: a hexagon with a point where something is beside it, and a straight end where nothing is.
-\def timingDrawValue {
+\newcommand{\timingDrawValue}{
   \if {timingKindHere = "x"}
     \if {timingunknown = "shade"}
       \group{\fill{\if {timingunknownfill = "auto"}\timingGray\else\timingunknownfill\fi}\nostroke\path{\timingHexagon}}
@@ -362,11 +362,11 @@
   \path{\timingHexagon}}
 
 // A gray between the page and the ink.
-\def timingGray {
+\newcommand{\timingGray}{
   \set timingLight = {head(oklchof(thepagecolor))}
   \oklch{\the{timingLight + 0.15 * (head(oklchof(thecolor)) - timingLight)}}{0}{0}}
 
-\def timingHexagon {
+\newcommand{\timingHexagon}{
   \if {given(timingPast)}
     \moveto{\timingA \timingYm}
     \lineto{\timingInner \timingYh}
@@ -380,10 +380,10 @@
   \close}
 
 // Slanted lines, cut off at the hexagon.
-\def timingHatch {
+\newcommand{\timingHatch}{
   \group{
     \clip{\timingHexagon}
-    \stroke{\timinghatchcolor}\linewidth{\timingarrowrule}
+    \stroke{\timinghatchcolor}\linethickness{\timingarrowrule}
     \set timingGap = {timingPoints(timinghatchgap)}
     \for\timingJ{\range{0}{floor((timingB - timingA + timingHigh) / timingGap) + 1}}{
       \set timingY = {timingA - timingHigh + timingJ * timingGap}
@@ -392,7 +392,7 @@
   }}
 
 // A slanted band of the page across the row, between two lines.
-\def timingDrawBreak timingAcross= {
+\newcommand{\timingDrawBreak}[timingAcross: value]{
   \set timingBand = {timingPoints(0.3em)}
   \set timingLow = {timingYl - timingBeyond}
   \set timingTall = {timingYh + timingBeyond}
@@ -406,13 +406,13 @@
 // ================================================================================
 // Guides and periods.
 
-\def timingGuides times {
+\newcommand{\timingGuides}[times]{
   \if {timingPass = 1}
     \global\set timingLines = {concat(timingLines, \seq{\times})}
     \global\set timingLast = {max(timingLast, maximum(\seq{\times}))}
   \fi}
 
-\def timingPeriods [from timingStart=0] [width timingStride=1] names {
+\newcommand{\timingPeriods}[from timingStart: value = 0, width timingStride: value = 1, names]{
   \if {timingPass = 1}
     \for\timingItem{\seq{\names}}{
       \set timingEntry {\map{}}
@@ -422,25 +422,25 @@
       \global\set timingLast = {max(timingLast, timingStart + \forloop.index * timingStride)}}
   \fi}
 
-\def timingDrawGuides {
+\newcommand{\timingDrawGuides}{
   \group{
-    \nofill\stroke{\timingguidecolor}\linewidth{\timingarrowrule}
+    \nofill\stroke{\timingguidecolor}\linethickness{\timingarrowrule}
     \for\timingTime{\timingLines}{
       \linetype{dashed}
       \set timingY = {timingX(timingTime)}
       \line{(timingY, timingTop + timingBeyond) (timingY, timingTop - (size(timingRows) - 1) * timingPitch - timingHigh - timingBeyond)}}
   }}
 
-\def timingDrawPeriods {
+\newcommand{\timingDrawPeriods}{
   \for\timingItem{\timingNames}{
-    \levelwords at:above {timingX(timingItem.time)}{timingTop + timingNameFoot}{\timingperiodstyle}{\the{timingItem.words}}}}
+    \levelwords[at=above]{timingX(timingItem.time)}{timingTop + timingNameFoot}{\timingperiodstyle}{\the{timingItem.words}}}}
 
 // ================================================================================
 // Arrows. One runs from the edge at a time of one signal to that of another, in the space under the lower of them, and dotted
 // lines go down to it from both. Where it is too short for its heads they point at it from outside, and where it is too short for its
 // label this is right of it.
 
-\def timingArrow [label:] [row:] [shift=0] ends {
+\newcommand{\timingArrow}[label=, row=, shift: value = 0, ends]{
   \if {timingPass != 2}
     \set timingStops = {words("\ends")}
     \if {size(timingStops) < 2}\timingFail{arrow}{it goes from one end to another, clock@1 strobe@1.25, and not '\ends'}\fi
@@ -448,14 +448,14 @@
     \for\timingJ{\range{2}{\size{\timingStops}}}{\timingArrowOne{\label}{\row}{shift}{timingStops[timingJ - 1]}{timingStops[timingJ]}}
   \fi}
 
-\def timingRowOf timingName= {
+\newcommand{\timingRowOf}[timingName: value]{
   \if {timingName not in timingRows}
     \timingFail{arrow}{'\timingName' names nothing; there are \join{\timingRows}{, }}
   \fi
   \the{indexof(timingRows, timingName)}}
 
 // The parts of an end: its row and its time.
-\def timingStop timingWritten= {
+\newcommand{\timingStop}[timingWritten: value]{
   \set timingParts = {split(timingWritten, "@")}
   \if {size(timingParts) != 2}\timingFail{arrow}{an end is a signal and a time, clock@1.25, not '\timingWritten'}\fi
   \set timingNumbers {0123456789.-}
@@ -464,7 +464,7 @@
   \global\set timingStopName = {timingParts[1]}
   \global\set timingStopTime {\the{timingParts[2]}}}
 
-\def timingArrowOne timingLabel timingUnder timingShift= timingStart= timingFinish= {
+\newcommand{\timingArrowOne}[timingLabel, timingUnder, timingShift: value, timingStart: value, timingFinish: value]{
   \timingStop{timingStart}
   \set timingNameA = {timingStopName}
   \set timingTimeA = {timingStopTime}
@@ -487,7 +487,7 @@
     \timingDrawArrow{\timingLabel}{timingShift}
   \fi}
 
-\def timingDrawArrow timingLabel timingShift= {
+\newcommand{\timingDrawArrow}[timingLabel, timingShift: value]{
   \set timingY = {timingHighOf(timingBelow) - timingHigh - (timingPitch - timingHigh) / 2 + timingPoints(timingShift)}
   \set timingXa = {timingX(timingTimeA)}
   \set timingXb = {timingX(timingTimeB)}
@@ -496,18 +496,18 @@
   \set timingHead = {timingPoints(timingheadsize)}
   \set timingPaint {\drawingInk{\timingarrowcolor}}
   \group{
-    \nofill\stroke{\timingPaint}\linewidth{\timingarrowrule}\linetype{dotted}
+    \nofill\stroke{\timingPaint}\linethickness{\timingarrowrule}\linetype{dotted}
     \line{(timingXa, timingMiddleOf(timingRowA)) (timingXa, timingY)}
     \line{(timingXb, timingMiddleOf(timingRowB)) (timingXb, timingY)}
   }
   \set timingInside = {timingB - timingA > 2 * timingHead}
   \group{
-    \stroke{\timingPaint}\linewidth{\timingarrowrule}\linetype{solid}
+    \stroke{\timingPaint}\linethickness{\timingarrowrule}\linetype{solid}
     \if {timingInside}
-      \timingEngineArrow head:stealth size:{\timingHead} heads:both {\timingA \timingY \timingB \timingY}
+      \timingEngineArrow[head=stealth, size={\timingHead}, heads=both]{\timingA \timingY \timingB \timingY}
     \else
-      \timingEngineArrow head:stealth size:{\timingHead} {(timingA - 2 * timingHead, timingY) (timingA, timingY)}
-      \timingEngineArrow head:stealth size:{\timingHead} {(timingB + 2 * timingHead, timingY) (timingB, timingY)}
+      \timingEngineArrow[head=stealth, size={\timingHead}]{(timingA - 2 * timingHead, timingY) (timingA, timingY)}
+      \timingEngineArrow[head=stealth, size={\timingHead}]{(timingB + 2 * timingHead, timingY) (timingB, timingY)}
     \fi
   }
   \set timingWide = {timingPoints(wd("timingArrowBox"))}
@@ -522,8 +522,8 @@
       }
       \levelwords{timingMiddle}{timingY}{\timingarrowstyle}{\timingLabel}
     \else
-      \levelwords align:left {timingB + timingSep + \if {timingInside}0\else\the{2 * timingHead}\fi}{timingY}{\timingarrowstyle}{\timingLabel}
+      \levelwords[align=left]{timingB + timingSep + \if {timingInside}0\else\the{2 * timingHead}\fi}{timingY}{\timingarrowstyle}{\timingLabel}
     \fi
   \fi}
 
-\def timingArrowSize {{\inplace\timingarrowstyle\the{1em}}}
+\newcommand{\timingArrowSize}{{\inplace\timingarrowstyle\the{1em}}}

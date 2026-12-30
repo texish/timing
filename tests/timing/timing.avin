@@ -28,7 +28,7 @@ import texish.testing.{
   tone,
 }
 
-private val opening = raw"\use{timing}\set timinglabelwidth {20}"
+private val opening = raw"\usepackage{timing}\set timinglabelwidth {20}"
 
 // Fixed fonts that say in place of a typeface whether they are bold.
 private class StyledFonts: Typefaces
@@ -217,8 +217,8 @@ labelKey()
 
 @test("the column of labels is as wide as the widest, where no width is given")
 labelColumn()
-  val narrow = diagram(raw"\use{timing}\timing{\signal{A}{A}{h}}")
-  val wide = diagram(raw"\use{timing}\timing{\signal{ADDRESS}{ADDRESS}{h}}")
+  val narrow = diagram(raw"\usepackage{timing}\timing{\signal{A}{A}{h}}")
+  val wide = diagram(raw"\usepackage{timing}\timing{\signal{ADDRESS}{ADDRESS}{h}}")
   assert(wide.box.width > narrow.box.width)
 
 @test("a signal with no wave is its label alone")
@@ -231,7 +231,7 @@ emptyWave()
 @test("the document can change the font of the labels")
 labelFont()
   val fonts = StyledFonts()
-  val source = raw"\use{timing}\addto timinglabelstyle {\bfseries}\timing{\signal{S}{S}{h}}"
+  val source = raw"\usepackage{timing}\addto\timinglabelstyle{\bfseries}\timing{\signal{S}{S}{h}}"
   val made = only(diagramsOf(attempted(source, fonts)))
   assertEq(runsIn((made label "S").box).map(_.font.typeface), ["bold"])
 
@@ -253,7 +253,7 @@ states()
   for (name, across) in [("T1", 48.0), ("T2", 80.0)]
     assertNear((made label name).middle.0, across, 0.000001)
     assertNear((made label name).at.1, 20.0, 0.000001)
-  val halves = timed(raw"\periods from:0.5 width:0.5 {S1 S2}\signal{A}{A}{hh}")
+  val halves = timed(raw"\periods[from=0.5, width=0.5]{S1 S2}\signal{A}{A}{hh}")
   assertNear((halves label "S1").middle.0, 56.0, 0.000001)
   assertNear((halves label "S2").middle.0, 72.0, 0.000001)
 
@@ -265,7 +265,7 @@ timeArrows()
       close(from.1, 7.0) and close(to.1, 7.0) and from.0 > 64.0 and to.0 < 96.0),
   )
   under.shows([(64.0, 46.0), (64.0, 7.0)], [(96.0, 20.0), (96.0, 7.0)])
-  timed(raw"\signal{A}{A}{hl}\signal{B}{B}{hhl}\arrow row:A shift:3 [x]{A@1 B@2}")
+  timed(raw"\signal{A}{A}{hl}\signal{B}{B}{hhl}\arrow[x, row=A, shift=3]{A@1 B@2}")
     .shows([(64.0, 34.0), (64.0, 24.0)])
   assert(timed(raw"\arrow[lbl]{A@1 B@2}\signal{A}{A}{hl}\signal{B}{B}{hhl}").texts contains "lbl")
 
@@ -302,7 +302,7 @@ timingErrors()
     one + raw"\arrow[x]{A@0 A@1 A@2}",
     "a label is for an arrow with two ends, and this has 3",
   )
-  refusesTiming(one + raw"\arrow row:B [x]{A@0 A@1}", "'B' names nothing")
+  refusesTiming(one + raw"\arrow[x, row=B]{A@0 A@1}", "'B' names nothing")
   refusesTiming(
     one + raw"\arrow[\timingvalue{XYZ}]{A@0 A@1}",
     raw"\timingvalue: there is no figure 'XYZ'; \timingparameter{XYZ}{…} sets it",
@@ -315,16 +315,16 @@ timingErrors()
   refusesTiming(raw"\signal{S}{S}{|h}", "starts with '|'")
   refusesTiming(raw"\signal{A}{A}{h}\bus{A}{A}{l}{}", raw"\bus: two signals are named 'A'")
   refusesTiming(raw"\clock{A B}{A}{2}", raw"\clock: a name is one word without @, not 'A B'")
-  refuses(raw"\use{timing}\timing scale:0 {}", raw"\timing: scale: is more than 0, not 0")
-  refuses(raw"\use{timing}\timing width:20 {\signal{A}{Address}{h}}", "has no room for the waves")
+  refuses(raw"\usepackage{timing}\timing[scale=0]{}", raw"\timing: scale is more than 0, not 0")
+  refuses(raw"\usepackage{timing}\timing[width=20]{\signal{A}{Address}{h}}", "has no room for the waves")
   refuses(
-    raw"\use{timing}\set timingunknown {dots}\timing{}",
+    raw"\usepackage{timing}\set timingunknown {dots}\timing{}",
     "timingunknown is hatch or shade, not 'dots'",
   )
 
 // The warnings of the package.
 private warnedTiming(body: string, options: string = "") -> Vector[string] =
-  attempted(s"$opening\\timing$options{$body}").sound.warnings.filter(_ startsWith "\\")
+  attempted(s"$opening\\timing[$options]{$body}").sound.warnings.filter(_ startsWith "\\")
     .map(_.stripSuffix(" at line 1"))
 
 @test("what can be drawn and is probably wrong is warned of")
@@ -347,11 +347,11 @@ timingWarnings()
   )
   assertEq(
     warnedTiming(raw"\clock{C}{C}{20}"),
-    [raw"\timing: it is 673pt wide, and the line 468pt; width: makes it fit"],
+    [raw"\timing: it is 673pt wide, and the line 468pt; the option width makes it fit"],
   )
-  assertEq(warnedTiming(raw"\clock{C}{C}{20}", " width:400 "), [])
+  assertEq(warnedTiming(raw"\clock{C}{C}{20}", "width=400"), [])
   // the warning of the package says more than that of a line, and is the only one
-  val warned = attempted(raw"\use{timing}\timing{\clock{C}{C}{20}}\par").sound.warnings
+  val warned = attempted(raw"\usepackage{timing}\timing{\clock{C}{C}{20}}\par").sound.warnings
   assertEq(warned.length, 1, warned.toString)
   assert(
     warned(0).startsWith(raw"\timing: it is ") and warned(0) contains "makes it fit",
@@ -362,14 +362,14 @@ timingWarnings()
 @test("a width makes the periods as wide as they have to be, and a scale the whole smaller")
 timingSizes()
   val body = raw"{\signal{S}{S}{hl}}"
-  val wide = diagram(s"$opening\\timing width:232.5 $body")
+  val wide = diagram(s"$opening\\timing[width=232.5]$body")
   assertNear(wide.box.width, 232.5, 0.001)
   wide.shows([(32.0, 14.0), (130.5, 14.0)], [(133.5, 2.0), (232.0, 2.0)])
   widthOf(options: string) -> real
-    val done = attempted(s"$opening\\setbox b \\hbox{\\timing $options $body}\\set wide {\\wd b}")
+    val done = attempted(s"$opening\\setbox b \\hbox{\\timing[$options]$body}\\set wide {\\wd b}")
     done.sound.value("wide").toString.stripSuffix("pt").toReal
-  assertNear(widthOf("scale:0.5"), 48.25, 0.001)
-  assertNear(widthOf("scale:0.5 width:232.5"), 232.5, 0.001)
+  assertNear(widthOf("scale=0.5"), 48.25, 0.001)
+  assertNear(widthOf("scale=0.5, width=232.5"), 232.5, 0.001)
 
 @test("an arrow goes on over more than two ends")
 timingChain()
@@ -379,12 +379,12 @@ timingChain()
 @test("the words of a timing diagram are those of the document outside of it")
 timingWords()
   val made =
-    attempted(raw"\use{timing}\def signal {own}\def bus {own}\timing{\signal{A}{A}{h}}\signal\bus")
+    attempted(raw"\usepackage{timing}\newcommand{\signal}{own}\newcommand{\bus}{own}\timing{\signal{A}{A}{h}}\signal\bus")
   assertEq(made.error.map(_.message), None)
 
 @test("a dark page has light waves, and its breaks are of its color")
 timingOnDark()
-  val made = diagram(raw"\pagecolor{black}\color{white}\use{timing}\timing{\signal{A}{A}{h|h}}")
+  val made = diagram(raw"\pagecolor{black}\color{white}\usepackage{timing}\timing{\signal{A}{A}{h|h}}")
   assert(made.strokes contains tone("white"))
   assert(made.fills contains tone("black"))
 
