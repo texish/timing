@@ -31,7 +31,7 @@ import texish.testing.{
 // The options in brackets, and no brackets where there are none.
 private bracketed(options: string) -> string = if options == "" then "" else s"[$options]"
 
-private val opening = raw"\usepackage{timing}\set timinglabelwidth {20}"
+private val opening = raw"\usepackage{timing}\hsize 468pt\set timinglabelwidth {20}"
 
 // Fixed fonts that say in place of a typeface whether they are bold.
 private class StyledFonts: Typefaces
