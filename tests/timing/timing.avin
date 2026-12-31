@@ -374,7 +374,7 @@ timingSizes()
   wide.shows([(32.0, 14.0), (130.5, 14.0)], [(133.5, 2.0), (232.0, 2.0)])
   widthOf(options: string) -> real
     val done =
-      attempted(s"$opening\\setbox b \\hbox{\\timing${bracketed(options)}$body}\\set wide {\\wd b}")
+      attempted(s"$opening\\setbox other \\hbox{\\timing${bracketed(options)}$body}\\set wide {\\wd other}")
     done.sound.value("wide").toString.stripSuffix("pt").toReal
   assertNear(widthOf("scale=0.5"), 48.25, 0.001)
   assertNear(widthOf("scale=0.5, width=232.5"), 232.5, 0.001)
